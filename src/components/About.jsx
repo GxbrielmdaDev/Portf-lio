@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { FiUser, FiCode, FiAward, FiBookOpen } from "react-icons/fi";
+import { FiUser, FiCode, FiAward, FiBookOpen, FiCpu } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
 
-const statIcons = [FiCode, FiAward, FiUser, FiBookOpen];
+const statIcons = [FiCode, FiCpu, FiUser, FiBookOpen, FiAward];
 
 export default function About() {
   return (

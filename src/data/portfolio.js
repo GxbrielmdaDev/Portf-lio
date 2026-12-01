@@ -9,7 +9,7 @@ export const personalInfo = {
   role: "Desenvolvedor Frontend",
   description:
     "Comprometido em oferecer e entregar a melhor experiência para diferentes perfis de usuários e projetos escaláveis.",
-  about: `Sou um Desenvolvedor Frontend cursando Análise e Desenvolvimento de Sistemas, apaixonado por criar interfaces modernas, responsivas e focadas na experiência do usuário. Tenho domínio sólido do ecossistema web, trabalhando com JavaScript, TypeScript, React e Tailwind CSS.
+  about: `Sou um Desenvolvedor Frontend graduado em Análise e Desenvolvimento de Sistemas pela UNIP, apaixonado por criar interfaces modernas, responsivas e focadas na experiência do usuário. Tenho domínio sólido do ecossistema web, trabalhando com JavaScript, TypeScript, React e Tailwind CSS.
 
 Além do frontend, construo soluções robustas no backend utilizando Node.js e Python, sempre aplicando princípios de engenharia de software como Clean Code, POO e arquitetura de APIs RESTful. Também já desenvolvi projetos práticos utilizando PHP, C e C# com o intuito de aprender novas tecnologias e frameworks.
 
@@ -25,7 +25,8 @@ Meu foco é o aprendizado contínuo: busco sempre aprimorar a qualidade do meu c
     { label: "Projetos", value: 12 },
     { label: "Tecnologias", value: 10 },
     { label: "Experiência (anos)", value: "1 +" },
-    { label: "Certificações", value: "9+" },
+    { label: "Certificações", value: "9 +" },
+    { label: "Graduação", value: "ADS" },
   ],
   profileImage: "/img/fotoperfil.jpg",
 };
@@ -42,6 +43,34 @@ export const skills = [
   { name: "Git", icon: SiGit, color: "#F05032" },
   { name: "GitHub", icon: SiGithub, color: "#ffffff" },
 ];
+
+export const education = {
+  degree: "Análise e Desenvolvimento de Sistemas",
+  level: "Tecnólogo",
+  institution: "UNIP — Universidade Paulista",
+  period: "Jan 2025 — Dez 2026",
+  status: "Concluído",
+  location: "São Paulo, SP",
+  description:
+    "Formação com foco em desenvolvimento de software, banco de dados, engenharia de software, desenvolvimento mobile, Análise e Projeto de sistemas, linguagens de programação, infraestrutura e muito mais! Conectando teoria e prática por meio de projetos e demandas reais.",
+  highlights: [
+    "Engenharia de Software",
+    "POO",
+    "Estrutura de Dados",
+    "Banco de Dados",
+    "APIs RESTful",
+    "Desenvolvimento Frontend",
+    "Desenvolvimento Backend",
+    "Desenvolvimento Mobile",
+    "UI & UX",
+    "Metodologías Ágeis",
+  ],
+  academicProjects: [
+    { title: "APP - Atlas Control", note: "PIM 4º semestre - React Native (JavaScript)" },
+    { title: "Atlas Control", note: "PIM 3º semestre - JavaScript, Python, C#, SQLite" },
+    { title: "PlannerEdu", note: "PIM 2º semestre - TypeScript, Python, C, SQLite" },
+  ],
+};
 
 export const projects = [
   {

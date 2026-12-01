@@ -5,7 +5,7 @@ Meu portfólio pessoal desenvolvido com React, Vite e Tailwind CSS.
 ## Funcionalidades
 
 - Design responsivo e moderno com tema escuro
-- Seções: Hero, Sobre, Tecnologias, Projetos, Lojas e Contato
+- Seções: Hero, Sobre, Tecnologias, Formação, Projetos, Lojas e Contato
 - Animações suaves com Framer Motion
 - Formulário de contato com envio via Webhook do Discord
 - Projetos com imagens e modal de detalhes
