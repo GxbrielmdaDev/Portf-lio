@@ -8,8 +8,12 @@ import {
   FiMapPin,
 } from "react-icons/fi";
 import { education, projects } from "../data/portfolio";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function Education() {
+  const { copy } = useLanguage();
+  const edu = copy.education;
+
   return (
     <section id="education" className="py-20 md:py-32 relative">
       <div className="hero-glow bg-primary/10 top-1/4 right-0" />
@@ -22,20 +26,20 @@ export default function Education() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="section-title">
-            Formação <span>Acadêmica</span>
+            {edu.title} <span>{edu.titleHighlight}</span>
           </h2>
           <p className="text-center text-gray-500 -mt-8 mb-12 text-sm">
-            A base acadêmica por trás dos projetos que você vê aqui
+            {edu.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="md:col-span-3 glass rounded-2xl p-6 md:p-8 relative overflow-hidden"
+            className="min-w-0 md:col-span-3 glass rounded-2xl p-6 md:p-8 relative overflow-hidden"
           >
             <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
 
@@ -51,15 +55,15 @@ export default function Education() {
 
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {education.status}
+                  {edu.status}
                 </span>
               </div>
 
               <p className="text-primary font-mono text-xs uppercase tracking-wider mb-2">
-                {education.level}
+                {edu.level}
               </p>
               <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight mb-4">
-                {education.degree}
+                {edu.degree}
               </h3>
 
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400 mb-5">
@@ -69,7 +73,7 @@ export default function Education() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <FiCalendar className="text-primary shrink-0" size={15} />
-                  {education.period}
+                  {edu.period}
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <FiMapPin className="text-primary shrink-0" size={15} />
@@ -78,14 +82,14 @@ export default function Education() {
               </div>
 
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                {education.description}
+                {edu.description}
               </p>
 
               <h4 className="text-xs text-gray-500 uppercase tracking-wider mb-3">
-                Competências-chave
+                {edu.competencies}
               </h4>
               <div className="flex flex-wrap gap-2">
-                {education.highlights.map((item) => (
+                {edu.highlights.map((item) => (
                   <span
                     key={item}
                     className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20"
@@ -102,22 +106,24 @@ export default function Education() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="md:col-span-2 glass rounded-2xl p-6 flex flex-col"
+            className="min-w-0 md:col-span-2 glass rounded-2xl p-6 flex flex-col"
           >
-            <h3 className="text-white font-semibold">Projetos acadêmicos</h3>
+            <h3 className="text-white font-semibold">{edu.academicProjectsTitle}</h3>
             <p className="text-xs text-gray-500 mt-1 mb-5">
-              Aprendizado aplicado em projetos reais
+              {edu.academicProjectsSubtitle}
             </p>
 
             <div className="space-y-3">
               {education.academicProjects.map((item) => {
-                const project = projects.find((p) => p.title === item.title);
-                const external = project?.link && project.link !== "#";
-                const href = external ? project.link : "#projects";
+                const project = item.projectId
+                  ? projects.find((p) => p.id === item.projectId)
+                  : undefined;
+                const href = project?.link ?? item.link ?? "#projects";
+                const external = href.startsWith("http");
 
                 return (
                   <a
-                    key={item.title}
+                    key={item.id}
                     href={href}
                     {...(external
                       ? { target: "_blank", rel: "noopener noreferrer" }
@@ -132,7 +138,7 @@ export default function Education() {
                         {item.title}
                       </div>
                       <div className="text-xs text-gray-500 truncate">
-                        {item.note}
+                        {edu.projectNotes[item.id]}
                       </div>
                     </div>
                     <FiArrowUpRight
@@ -148,7 +154,7 @@ export default function Education() {
               href="#projects"
               className="mt-auto pt-5 inline-flex items-center gap-2 text-sm text-primary hover:text-secondary transition-colors"
             >
-              Ver todos os projetos
+              {edu.viewAllProjects}
               <FiArrowRight size={15} />
             </a>
           </motion.div>

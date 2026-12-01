@@ -2,19 +2,22 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
 import { personalInfo } from "../data/portfolio";
-
-const navLinks = [
-  { name: "Início", href: "#hero" },
-  { name: "Sobre", href: "#about" },
-  { name: "Tecnologias", href: "#skills" },
-  { name: "Formação", href: "#education" },
-  { name: "Projetos", href: "#projects" },
-  { name: "Contato", href: "#contact" },
-];
+import { useLanguage } from "../i18n/LanguageContext";
+import LanguageSwitch from "./LanguageSwitch";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { copy } = useLanguage();
+
+  const navLinks = [
+    { name: copy.nav.home, href: "#hero" },
+    { name: copy.nav.about, href: "#about" },
+    { name: copy.nav.technologies, href: "#skills" },
+    { name: copy.nav.education, href: "#education" },
+    { name: copy.nav.projects, href: "#projects" },
+    { name: copy.nav.contact, href: "#contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -39,26 +42,30 @@ export default function Navbar() {
             {`<${personalInfo.name.split(" ")[0]} />`}
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-gray-400 hover:text-primary transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </div>
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-gray-400 hover:text-primary transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full" />
+                </a>
+              ))}
+            </div>
 
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-gray-300 hover:text-primary transition-colors"
-            aria-label="Menu"
-          >
-            {mobileOpen ? <HiX size={24} /> : <HiMenu size={24} />}
-          </button>
+            <LanguageSwitch />
+
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="md:hidden text-gray-300 hover:text-primary transition-colors"
+              aria-label={copy.nav.menu}
+            >
+              {mobileOpen ? <HiX size={24} /> : <HiMenu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 

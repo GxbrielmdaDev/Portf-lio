@@ -1,16 +1,19 @@
 import { FiGithub, FiLinkedin, FiInstagram, FiHeart } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
-
-const quickLinks = [
-  { name: "Início", href: "#hero" },
-  { name: "Sobre", href: "#about" },
-  { name: "Tecnologias", href: "#skills" },
-  { name: "Formação", href: "#education" },
-  { name: "Projetos", href: "#projects" },
-  { name: "Contato", href: "#contact" },
-];
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function Footer() {
+  const { copy } = useLanguage();
+
+  const quickLinks = [
+    { name: copy.nav.home, href: "#hero" },
+    { name: copy.nav.about, href: "#about" },
+    { name: copy.nav.technologies, href: "#skills" },
+    { name: copy.nav.education, href: "#education" },
+    { name: copy.nav.projects, href: "#projects" },
+    { name: copy.nav.contact, href: "#contact" },
+  ];
+
   return (
     <footer className="relative border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
@@ -20,13 +23,13 @@ export default function Footer() {
               {`<${personalInfo.name.split(" ")[0]} />`}
             </h3>
             <p className="text-sm text-gray-500 leading-relaxed">
-              Desenvolvedor Frontend comprometido em oferecer a melhor experiência para diferentes perfis de usuários e projetos escaláveis.
+              {copy.footer.description}
             </p>
           </div>
 
           <div>
             <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-4 font-semibold">
-              Links Rápidos
+              {copy.footer.quickLinks}
             </h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
@@ -44,11 +47,11 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-4 font-semibold">
-              Contato
+              {copy.footer.contact}
             </h4>
             <ul className="space-y-2 text-sm text-gray-500">
               <li>{personalInfo.email}</li>
-              <li>{personalInfo.location}</li>
+              <li>{copy.profile.location}</li>
             </ul>
 
             <div className="flex gap-3 mt-4">
@@ -73,10 +76,10 @@ export default function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} {personalInfo.name}. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()} {personalInfo.name}. {copy.footer.rights}
           </p>
           <p className="text-xs text-gray-600 flex items-center gap-1">
-            Feito com <FiHeart className="text-accent" size={12} /> por {personalInfo.name.split(" ")[0]}
+            {copy.footer.madeWith} <FiHeart className="text-accent" size={12} /> {copy.footer.by} {personalInfo.name.split(" ")[0]}
           </p>
         </div>
       </div>

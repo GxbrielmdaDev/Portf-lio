@@ -1,10 +1,19 @@
 import { motion } from "framer-motion";
 import { FiUser, FiCode, FiAward, FiBookOpen, FiCpu } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
+import { useLanguage } from "../i18n/LanguageContext";
 
-const statIcons = [FiCode, FiCpu, FiUser, FiBookOpen, FiAward];
+const statIcons = {
+  projects: FiCode,
+  technologies: FiCpu,
+  experience: FiUser,
+  certifications: FiAward,
+  education: FiBookOpen,
+};
 
 export default function About() {
+  const { copy } = useLanguage();
+
   return (
     <section id="about" className="py-20 md:py-32 relative">
       <div className="hero-glow bg-primary/10 top-0 right-0" />
@@ -17,7 +26,7 @@ export default function About() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="section-title">
-            Sobre <span>Mim</span>
+            {copy.about.title} <span>{copy.about.titleHighlight}</span>
           </h2>
         </motion.div>
 
@@ -40,7 +49,7 @@ export default function About() {
               </div>
 
               <div className="space-y-4 text-gray-400 leading-relaxed text-sm md:text-base">
-                {personalInfo.about.split("\n\n").map((paragraph, i) => (
+                {copy.about.paragraphs.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
@@ -55,10 +64,13 @@ export default function About() {
             className="md:col-span-2 space-y-4"
           >
             {personalInfo.stats.map((stat, i) => {
-              const Icon = statIcons[i];
+              const Icon = statIcons[stat.id] ?? FiCode;
+              const value =
+                stat.id === "education" ? copy.about.educationValue : stat.value;
+
               return (
                 <motion.div
-                  key={stat.label}
+                  key={stat.id}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -69,8 +81,8 @@ export default function About() {
                     <Icon className="text-primary" size={20} />
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-white">{stat.value}</div>
-                    <div className="text-xs text-gray-500">{stat.label}</div>
+                    <div className="text-2xl font-bold text-white">{value}</div>
+                    <div className="text-xs text-gray-500">{copy.about.stats[stat.id]}</div>
                   </div>
                 </motion.div>
               );

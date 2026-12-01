@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { skills } from "../data/portfolio";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function Skills() {
+  const { copy } = useLanguage();
+
   return (
     <section id="skills" className="py-20 md:py-32 relative">
       <div className="hero-glow bg-secondary/10 bottom-0 left-0" />
@@ -14,10 +17,10 @@ export default function Skills() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="section-title">
-            <span>Tecnologias</span>
+            <span>{copy.skills.title}</span>
           </h2>
           <p className="text-center text-gray-500 -mt-8 mb-12 text-sm">
-            Tecnologias que utilizo no dia a dia
+            {copy.skills.subtitle}
           </p>
         </motion.div>
 

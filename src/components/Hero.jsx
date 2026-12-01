@@ -2,18 +2,21 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowDown, FiGithub, FiLinkedin, FiInstagram } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
-
-const roles = [
-  "Desenvolvedor Frontend",
-  "JavaScript & TypeScript",
-  "React Developer",
-  "UI Developer",
-];
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function Hero() {
+  const { copy, language } = useLanguage();
+  const roles = copy.hero.roles;
+
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setRoleIndex(0);
+    setDisplayText("");
+    setIsDeleting(false);
+  }, [language]);
 
   useEffect(() => {
     const currentRole = roles[roleIndex];
@@ -38,7 +41,7 @@ export default function Hero() {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
+  }, [displayText, isDeleting, roleIndex, roles]);
 
   return (
     <section
@@ -97,7 +100,7 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="text-primary font-mono text-sm md:text-base mb-4"
           >
-            Olá, meu nome é
+            {copy.hero.greeting}
           </motion.p>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4">
@@ -117,7 +120,7 @@ export default function Hero() {
             transition={{ delay: 0.6 }}
             className="text-gray-400 max-w-2xl mx-auto mb-8 text-sm md:text-base leading-relaxed"
           >
-            {personalInfo.description}
+            {copy.hero.description}
           </motion.p>
 
           <motion.div
@@ -130,14 +133,14 @@ export default function Hero() {
               href="#contact"
               className="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 hover:scale-105"
             >
-              Fale Comigo!
+              {copy.hero.contactCta}
             </a>
 
             <a
               href="#projects"
               className="px-6 py-3 glass-light text-gray-300 font-medium rounded-full hover:bg-white/10 transition-all duration-300 hover:scale-105"
             >
-              Ver Projetos
+              {copy.hero.projectsCta}
             </a>
           </motion.div>
 

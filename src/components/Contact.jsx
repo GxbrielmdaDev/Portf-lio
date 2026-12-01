@@ -2,11 +2,13 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiSend, FiMail, FiMapPin, FiGithub, FiLinkedin, FiInstagram, FiCheck, FiLoader } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const WEBHOOK_URL = "https://discord.com/api/webhooks/1389309775006924880/MUS0gqV0qGhdyKRBGG7I8W3lvYohub9y8t5Q__690qzMaUiUpU1-lqR_o4GhSB4gjUEc";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const { copy } = useLanguage();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,10 +56,10 @@ export default function Contact() {
   };
 
   const buttonProps = {
-    idle: { text: "Enviar Mensagem", icon: FiSend, className: "bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg hover:shadow-primary/30" },
-    loading: { text: "Enviando...", icon: FiLoader, className: "bg-gradient-to-r from-primary to-secondary text-white opacity-80" },
-    success: { text: "Mensagem Enviada!", icon: FiCheck, className: "bg-green-600 text-white" },
-    error: { text: "Erro ao enviar. Tente novamente.", icon: FiSend, className: "bg-red-600 text-white" },
+    idle: { text: copy.contact.form.submit, icon: FiSend, className: "bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg hover:shadow-primary/30" },
+    loading: { text: copy.contact.form.sending, icon: FiLoader, className: "bg-gradient-to-r from-primary to-secondary text-white opacity-80" },
+    success: { text: copy.contact.form.success, icon: FiCheck, className: "bg-green-600 text-white" },
+    error: { text: copy.contact.form.error, icon: FiSend, className: "bg-red-600 text-white" },
   };
 
   const btn = buttonProps[status];
@@ -74,11 +76,10 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="section-title">
-            <span>Contato</span>
+            <span>{copy.contact.title}</span>
           </h2>
           <p className="text-center text-gray-500 -mt-8 mb-12 text-sm max-w-xl mx-auto">
-            Caso você queira conversar sobre alguma oportunidade, colaboração ou somente deixar
-            um elogio/comentário, fique à vontade para entrar em contato!
+            {copy.contact.subtitle}
           </p>
         </motion.div>
 
@@ -91,8 +92,8 @@ export default function Contact() {
             className="space-y-5"
           >
             {[
-              { icon: FiMail, label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-              { icon: FiMapPin, label: "Localização", value: personalInfo.location },
+              { icon: FiMail, label: copy.contact.email, value: personalInfo.email, href: `mailto:${personalInfo.email}` },
+              { icon: FiMapPin, label: copy.contact.location, value: copy.profile.location },
             ].map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="glass rounded-xl p-4 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -112,7 +113,9 @@ export default function Contact() {
             ))}
 
             <div>
-              <h4 className="text-xs text-gray-500 uppercase tracking-wider mb-3">Redes Sociais</h4>
+              <h4 className="text-xs text-gray-500 uppercase tracking-wider mb-3">
+                {copy.contact.social}
+              </h4>
               <div className="flex gap-3">
                 {[
                   { icon: FiGithub, href: personalInfo.social.github },
@@ -142,45 +145,53 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1.5">Nome</label>
+                  <label className="block text-xs text-gray-500 mb-1.5">
+                    {copy.contact.form.name}
+                  </label>
                   <input
                     type="text"
                     name="nome"
                     required
-                    placeholder="Seu nome"
+                    placeholder={copy.contact.form.namePlaceholder}
                     className="w-full px-4 py-2.5 rounded-xl bg-dark-4 border border-white/5 text-gray-300 text-sm placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1.5">Email</label>
+                  <label className="block text-xs text-gray-500 mb-1.5">
+                    {copy.contact.form.email}
+                  </label>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="seu@email.com"
+                    placeholder={copy.contact.form.emailPlaceholder}
                     className="w-full px-4 py-2.5 rounded-xl bg-dark-4 border border-white/5 text-gray-300 text-sm placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-gray-500 mb-1.5">Assunto</label>
+                <label className="block text-xs text-gray-500 mb-1.5">
+                  {copy.contact.form.subject}
+                </label>
                 <input
                   type="text"
                   name="assunto"
                   required
-                  placeholder="Assunto da mensagem"
+                  placeholder={copy.contact.form.subjectPlaceholder}
                   className="w-full px-4 py-2.5 rounded-xl bg-dark-4 border border-white/5 text-gray-300 text-sm placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-gray-500 mb-1.5">Mensagem</label>
+                <label className="block text-xs text-gray-500 mb-1.5">
+                  {copy.contact.form.message}
+                </label>
                 <textarea
                   name="mensagem"
                   required
                   rows={4}
-                  placeholder="Sua mensagem..."
+                  placeholder={copy.contact.form.messagePlaceholder}
                   className="w-full px-4 py-2.5 rounded-xl bg-dark-4 border border-white/5 text-gray-300 text-sm placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors resize-none"
                 />
               </div>
